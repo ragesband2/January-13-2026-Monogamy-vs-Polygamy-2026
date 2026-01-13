@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monogamy vs Polygamy 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+        }
+        
+        .comparison-table {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .column-header {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .mono-header {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+        
+        .poly-header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+        
+        .image-container {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .comparison-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, transform 2s ease;
+        }
+        
+        .image-container:hover .comparison-image {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.05);
+        }
+        
+        .image-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 70%, rgba(78,205,196,0.5) 100%);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .mono-column .image-glow {
+            background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 70%, rgba(78,205,196,0.5) 100%);
+        }
+        
+        .poly-column .image-glow {
+            background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 70%, rgba(255,107,107,0.5) 100%);
+        }
+        
+        .image-container:hover .image-glow {
+            opacity: 1;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .voice-indicator {
+            margin-left: 10px;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .male-voice {
+            color: #4ecdc4;
+        }
+        
+        .female-voice {
+            color: #ff6b6b;
+        }
+        
+        .feature-description {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #888;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .control-btn.active {
+            background: rgba(78, 205, 196, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Monogamy vs Polygamy 2026</h1>
+        <p class="subtitle">Isang paghahambing sa dalawang sistema ng relasyon</p>
+    </header>
+    
+    <div class="controls">
+        <button class="control-btn" id="pauseAll">I-pause lahat</button>
+        <button class="control-btn" id="resumeAll">I-resume lahat</button>
+        <button class="control-btn" id="changeVoice">Palitan boses</button>
+    </div>
+    
+    <main class="comparison-table">
+        <div class="column mono-column">
+            <div class="column-header mono-header">Monogamy</div>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/monogamy2026/500/300.jpg" alt="Monogamy" class="comparison-image">
+                <div class="image-glow"></div>
+            </div>
+            <div class="content">
+                <ul class="feature-list">
+                    <li class="feature-item" data-voice="female" data-text="Ang monogamy ay isang relasyon kung saan ang isang tao ay mayroon lamang isang asawa o partner sa isang panahon.">
+                        <div class="feature-title">Kahulugan <span class="voice-indicator female-voice">Babae</span></div>
+                        <p class="feature-description">Isang relasyon na mayroon lamang isang partner</p>
+                    </li>
+                    <li class="feature-item" data-voice="male" data-text="Sa monogamy, ang pagmamahal at dedikasyon ay nakapokus sa isang tao lamang, na nagbibigay ng mas malalim na koneksyon.">
+                        <div class="feature-title">Emosyonal na koneksyon <span class="voice-indicator male-voice">Lalaki</span></div>
+                        <p class="feature-description">Mas malalim na koneksyon sa iisang partner</p>
+                    </li>
+                    <li class="feature-item" data-voice="female" data-text="Ang monogamous na relasyon ay nagbibigay ng katatagan at seguridad, dahil sa komitment sa iisang tao lamang.">
+                        <div class="feature-title">Katatagan <span class="voice-indicator female-voice">Babae</span></div>
+                        <p class="feature-description">Mas matibay na pundasyon ng pamilya</p>
+                    </li>
+                    <li class="feature-item" data-voice="male" data-text="Sa monogamy, mas madali ang paghahati-hati ng mga responsibilidad at pagpaplano para sa kinabukasan.">
+                        <div class="feature-title">Praktikal na aspeto <span class="voice-indicator male-voice">Lalaki</span></div>
+                        <p class="feature-description">Mas simple na pamumuhay</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="column poly-column">
+            <div class="column-header poly-header">Polygamy</div>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/polygamy2026/500/300.jpg" alt="Polygamy" class="comparison-image">
+                <div class="image-glow"></div>
+            </div>
+            <div class="content">
+                <ul class="feature-list">
+                    <li class="feature-item" data-voice="male" data-text="Ang polygamy ay isang praktis kung saan ang isang tao ay maaaring magkaroon ng maraming asawa o partner sa sabay na panahon.">
+                        <div class="feature-title">Kahulugan <span class="voice-indicator male-voice">Lalaki</span></div>
+                        <p class="feature-description">Isang relasyon na may maraming partner</p>
+                    </li>
+                    <li class="feature-item" data-voice="female" data-text="Sa polygamy, ang pagmamahal ay nahahati sa maraming tao, ngunit maaari itong magbigay ng mas malawak na sistema ng suporta.">
+                        <div class="feature-title">Emosyonal na koneksyon <span class="voice-indicator female-voice">Babae</span></div>
+                        <p class="feature-description">Mas malawak na network ng relasyon</p>
+                    </li>
+                    <li class="feature-item" data-voice="male" data-text="Ang polygamous na relasyon ay maaaring magbigay ng mas malaking pamilya at mas maraming kamag-anak na maaaring magtulungan.">
+                        <div class="feature-title">Komunidad <span class="voice-indicator male-voice">Lalaki</span></div>
+                        <p class="feature-description">Mas malaki at mas buhay na komunidad</p>
+                    </li>
+                    <li class="feature-item" data-voice="female" data-text="Sa polygamy, mas kumplikado ang paghahati-hati ng mga responsibilidad, ngunit maaari itong magdala ng mas maraming yaman sa pamilya.">
+                        <div class="feature-title">Praktikal na aspeto <span class="voice-indicator female-voice">Babae</span></div>
+                        <p class="feature-description">Mas kumplikado ngunit may potensyal na mas yaman</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Monogamy vs Polygamy Comparison. Lahat ng karapatan ay nakalaan.</p>
+    </footer>
+
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            // Get all feature items
+            const featureItems = document.querySelectorAll('.feature-item');
+            
+            // Create speech synthesis instances
+            let currentSpeech = null;
+            let isPaused = false;
+            let useMaleVoice = true;
+            
+            // Get available voices
+            function getVoices() {
+                return new Promise(resolve => {
+                    let voices = speechSynthesis.getVoices();
+                    if (voices.length) {
+                        resolve(voices);
+                        return;
+                    }
+                    
+                    speechSynthesis.onvoiceschanged = () => {
+                        voices = speechSynthesis.getVoices();
+                        resolve(voices);
+                    };
+                });
+            }
+            
+            // Get Tagalog voices
+            async function getTagalogVoices() {
+                const allVoices = await getVoices();
+                const tagalogVoices = allVoices.filter(voice => 
+                    voice.lang.includes('tl') || 
+                    voice.lang.includes('fil') ||
+                    voice.name.includes('Filipino') ||
+                    voice.name.includes('Tagalog')
+                );
+                
+                // If no Tagalog voices, use English voices as fallback
+                if (tagalogVoices.length === 0) {
+                    const englishVoices = allVoices.filter(voice => 
+                        voice.lang.includes('en')
+                    );
+                    return englishVoices;
+                }
+                
+                return tagalogVoices;
+            }
+            
+            // Initialize voices
+            let tagalogVoices = [];
+            getTagalogVoices().then(voices => {
+                tagalogVoices = voices;
+            });
+            
+            // Function to speak text
+            function speakText(text, gender) {
+                // Cancel any ongoing speech
+                if (currentSpeech) {
+                    speechSynthesis.cancel();
+                }
+                
+                // Create new speech utterance
+                currentSpeech = new SpeechSynthesisUtterance(text);
+                
+                // Set voice based on gender preference
+                if (tagalogVoices.length > 0) {
+                    const maleVoices = tagalogVoices.filter(voice => 
+                        voice.name.toLowerCase().includes('male') || 
+                        voice.name.toLowerCase().includes('man')
+                    );
+                    
+                    const femaleVoices = tagalogVoices.filter(voice => 
+                        voice.name.toLowerCase().includes('female') || 
+                        voice.name.toLowerCase().includes('woman')
+                    );
+                    
+                    if (gender === 'male' && maleVoices.length > 0) {
+                        currentSpeech.voice = maleVoices[0];
+                    } else if (gender === 'female' && femaleVoices.length > 0) {
+                        currentSpeech.voice = femaleVoices[0];
+                    } else if (tagalogVoices.length > 0) {
+                        // Fallback to any Tagalog voice
+                        currentSpeech.voice = tagalogVoices[0];
+                    }
+                }
+                
+                // Set speech properties
+                currentSpeech.rate = 0.9;
+                currentSpeech.pitch = gender === 'male' ? 0.9 : 1.1;
+                currentSpeech.volume = 1;
+                
+                // Speak the text
+                speechSynthesis.speak(currentSpeech);
+                isPaused = false;
+            }
+            
+            // Add click event to each feature item
+            featureItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const text = item.getAttribute('data-text');
+                    const voice = item.getAttribute('data-voice');
+                    speakText(text, voice);
+                });
+            });
+            
+            // Control buttons
+            document.getElementById('pauseAll').addEventListener('click', () => {
+                if (speechSynthesis.speaking && !isPaused) {
+                    speechSynthesis.pause();
+                    isPaused = true;
+                    document.getElementById('pauseAll').classList.add('active');
+                    document.getElementById('resumeAll').classList.remove('active');
+                }
+            });
+            
+            document.getElementById('resumeAll').addEventListener('click', () => {
+                if (speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                    isPaused = false;
+                    document.getElementById('resumeAll').classList.add('active');
+                    document.getElementById('pauseAll').classList.remove('active');
+                }
+            });
+            
+            document.getElementById('changeVoice').addEventListener('click', () => {
+                useMaleVoice = !useMaleVoice;
+                // Visual feedback
+                const btn = document.getElementById('changeVoice');
+                btn.textContent = useMaleVoice ? 'Gamitin boses ng babae' : 'Gamitin boses ng lalaki';
+                btn.classList.add('active');
+                setTimeout(() => btn.classList.remove('active'), 1000);
+            });
+        } else {
+            // Fallback for browsers that don't support speech synthesis
+            console.log('Speech synthesis not supported');
+            featureItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const text = item.getAttribute('data-text');
+                    alert(text);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
